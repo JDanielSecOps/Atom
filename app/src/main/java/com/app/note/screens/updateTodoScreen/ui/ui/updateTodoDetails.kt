@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -212,7 +213,8 @@ fun updateTodoScreen(
 
                     navtoNote()},
                 content = {Text("Next")},
-                modifier = Modifier.align(Alignment.End).padding(vertical = 16.dp)
+                modifier = Modifier.align(Alignment.End).padding(vertical = 16.dp),
+                shape = RoundedCornerShape(5.dp)
             )
 
         }

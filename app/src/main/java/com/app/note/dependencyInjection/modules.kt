@@ -12,6 +12,7 @@ import com.app.note.repository.todoRepo
 import com.app.note.source.roomDatabase.todoDatabase
 import com.app.note.viewModels.addTodoScreenViewModel
 import com.app.note.viewModels.backupsScreenViewmodel
+import com.app.note.viewModels.themeMainViewmodel
 import com.app.note.viewModels.themesScreenViewModel
 import com.app.note.viewModels.todoListScreenViewmodel
 import com.app.note.viewModels.trashScreenViewModel
@@ -61,6 +62,10 @@ val appModule = module {
 
     viewModel {
         todoListScreenViewmodel(get())
+    }
+
+    viewModel {
+        themeMainViewmodel(get())
     }
 
     viewModel {parameters ->

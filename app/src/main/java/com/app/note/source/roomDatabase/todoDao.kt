@@ -40,15 +40,14 @@ interface todoDao{
      @Query("SELECT * FROM todotable")
      fun getAllData () : Flow<List<TodoTable>>
 
+     @Query("SELECT * FROM todotable ORDER BY id LIMIT :limit OFFSET :offset")
+     fun getAllTodoWithPagination(limit : Int,offset : Int) : List<TodoTable>
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertAllTodo(Todo : List<TodoTable>)
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insertTodo(Todo : TodoTable)
-
-
-
 
     @Update
     suspend fun updateTodo(Todo: TodoTable)

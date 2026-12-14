@@ -15,24 +15,38 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.splashscreen.SplashScreenViewProvider
+import androidx.lifecycle.ViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.app.note.repository.settingsDataStore
 import com.app.note.ui.theme.NoteTheme
+import com.app.note.viewModels.themeMainViewmodel
+import com.app.note.viewModels.themesScreenViewModel
 import org.koin.android.ext.android.inject
+import org.koin.androidx.compose.koinViewModel
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class MainActivity : ComponentActivity() {
+
+    private val themeViewModel : themeMainViewmodel by viewModel()
+
     override fun onCreate(savedInstanceState: Bundle?) {
+
+        val splash =installSplashScreen()
+
         super.onCreate(savedInstanceState)
 
-        installSplashScreen()
+        splash.setKeepOnScreenCondition { themeViewModel.theme.value == null }
 
         enableEdgeToEdge()
 
-        val preferences : settingsDataStore by inject()
         setContent {
-            val theme by preferences.readValue("Themes").collectAsStateWithLifecycle("Dark")
-                NoteTheme(themes =theme){
-                    App()
+
+
+                val theme by themeViewModel.theme.collectAsStateWithLifecycle()
+                theme?.let { it ->
+                    NoteTheme(themes =it){
+                        App()
+                    }
                 }
 
         }

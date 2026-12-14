@@ -21,8 +21,8 @@ data class location(
 )
 
 val locations =listOf<location>(
-    location("Notes", Icons.AutoMirrored.Filled.Note, Routes.todo),
-    location("Settings", Icons.Filled.Settings, Routes.Settings)
+    location("Notes", Icons.AutoMirrored.Filled.Note, Routes.todo.home),
+    location("Settings", Icons.Filled.Settings, Routes.settings.home)
 )
 
 

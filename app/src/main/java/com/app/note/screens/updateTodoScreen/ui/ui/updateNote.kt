@@ -21,7 +21,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.app.note.components.addTodoScreenComponenets.addNoteTAB
 import com.app.note.components.globalComponents.generalScreenScaffoldPadding
 import com.app.note.components.globalComponents.observeAsEvent
 import com.app.note.components.updateTodoScreenComponents.updateNoteTAB
@@ -29,7 +28,6 @@ import com.app.note.screens.updateTodoScreen.ui.channel.updateTodoScreenChannel
 
 import com.app.note.screens.updateTodoScreen.ui.updateTodoScreenIntent
 import com.app.note.screens.updateTodoScreen.ui.updateTodoScreenState
-import com.app.note.viewModels.addTodoScreenViewModel
 import com.app.note.viewModels.updateTodoViewModel
 
 
@@ -37,8 +35,8 @@ import com.app.note.viewModels.updateTodoViewModel
 @Composable
 fun updateNoteScreenRoot(
     viewModel: updateTodoViewModel,
-    navToUpdateTodo : ()->Unit,
-    navToRoot : ()-> Unit
+    navToUpdateTodo: () -> Unit,
+    navToRoot: () -> Unit,
 ){
 
     val layoutDirection = LocalLayoutDirection.current

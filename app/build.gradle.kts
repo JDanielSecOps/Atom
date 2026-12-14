@@ -3,19 +3,19 @@ import org.jetbrains.kotlin.gradle.tasks.KotlinJvmCompile
 
 plugins {
     alias(libs.plugins.android.application)
-    alias(libs.plugins.kotlin.android)
     alias(libs.plugins.kotlin.compose)
     id("com.google.devtools.ksp")
-    id("org.jetbrains.kotlin.plugin.serialization") version "2.3.0"
+    kotlin("plugin.serialization") version "2.5.0"
+
+
 
 }
 
 android {
     namespace = "com.app.note"
-    compileSdk = 36
+    compileSdk = 37
 
     defaultConfig {
-        multiDexEnabled = true
         applicationId = "com.app.note"
         minSdk = 24
         targetSdk = 36
@@ -40,14 +40,15 @@ android {
         sourceCompatibility = JavaVersion.VERSION_11
         targetCompatibility = JavaVersion.VERSION_11
     }
-    kotlin{
-        compilerOptions{
-           jvmTarget.set(JvmTarget.JVM_11)
 
-        }
-    }
     buildFeatures {
         compose = true
+    }
+}
+
+kotlin{
+    compilerOptions{
+        jvmTarget.set(JvmTarget.JVM_11)
     }
 }
 
@@ -58,6 +59,9 @@ dependencies {
 
     //Datastore
     implementation(libs.androidx.datastore.preferences)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.savedstate)
+    implementation(libs.navigation3.runtime)
 
 
     //rooom
@@ -87,10 +91,10 @@ dependencies {
 
     implementation(libs.jetbrains.kotlinx.serialization.json)
 
+
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.activity.compose)
-    implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)

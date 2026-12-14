@@ -49,4 +49,8 @@ class todoRepo(val todoDatabase: todoDatabase) {
         todoDatabseInstance.deleteListOfTodo(todoList)
     }
 
+    fun getAllTodowithPagination(limit : Int ,offset : Int) : List<TodoTable>{
+        return todoDatabseInstance.getAllTodoWithPagination(limit,offset)
+    }
+
 }

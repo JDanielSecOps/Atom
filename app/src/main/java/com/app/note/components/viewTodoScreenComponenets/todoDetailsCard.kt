@@ -5,6 +5,7 @@ package com.app.note.components.viewTodoListScreenComponents
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -20,6 +21,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.app.note.functions.FormatTime
 import java.time.LocalDateTime
+import kotlin.math.min
 
 
 @Composable
@@ -67,13 +69,13 @@ fun todoDetailsCard(
         }
 
         item {
-            Column(modifier = Modifier.fillMaxWidth().heightIn(min = 300.dp).border(2.dp,
+            Column(modifier = Modifier.fillParentMaxSize().border(2.dp,
                 MaterialTheme.colorScheme.primary,
                 RoundedCornerShape(16.dp)
             )){
 
                 Text(note,
-                    modifier = Modifier.fillMaxSize().padding(16.dp)
+                    modifier = Modifier.weight(1f).fillMaxWidth().padding(16.dp)
                 )
 
             }

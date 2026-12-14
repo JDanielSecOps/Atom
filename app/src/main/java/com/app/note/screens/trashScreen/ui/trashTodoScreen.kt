@@ -32,7 +32,7 @@ import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun trashScreenRoot(
-    navToTrashDataScreen : (String)-> Unit,
+    navToTrashDataScreen : ( id :String)-> Unit,
     navToSettings : ()->Unit,
     viewModel: trashScreenViewModel = koinViewModel<trashScreenViewModel>()
 ){

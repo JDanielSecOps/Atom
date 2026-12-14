@@ -7,10 +7,11 @@ import kotlinx.serialization.Serializable
 sealed interface Routes : NavKey{
 
     @Serializable
-    data object todo : Routes{
+    data object todo{
 
         @Serializable
-        data object todoListScreen : Routes
+        data object  home : Routes
+
 
         @Serializable
         data object addTodoScreen : Routes{
@@ -24,24 +25,16 @@ sealed interface Routes : NavKey{
         }
 
         @Serializable
-        data class seeTodo(val id : String): Routes{
-
-            @Serializable
-            data class seeTodoScreen(val id : String) : Routes
-
-            @Serializable
-            data class updateTodo(val Id : String) : Routes
-
-        }
+        data class seeTodoScreen(val id : String): Routes
 
         @Serializable
-        data class update(val id : String): Routes{
+        data object update: Routes{
 
             @Serializable
             data class updateTodoDetails(val id : String): Routes
 
             @Serializable
-            data object updateNote : Routes
+            data class updateNote(val id : String): Routes
 
         }
 
@@ -49,14 +42,13 @@ sealed interface Routes : NavKey{
 
 
     @Serializable
-    data object Settings: Routes{
-
-
-        @Serializable
-        data object settingsScreen : Routes
+    data object settings: Routes{
 
         @Serializable
-        data object ThemesScreen : Routes
+        data object home : Routes
+
+        @Serializable
+        data object themesScreen : Routes
 
         @Serializable
         data object trash : Routes{
@@ -70,8 +62,11 @@ sealed interface Routes : NavKey{
         }
 
         @Serializable
-
-        data object BackupsScreen : Routes
+        data object backupsScreen : Routes
 
     }
+
+
+
 }
+

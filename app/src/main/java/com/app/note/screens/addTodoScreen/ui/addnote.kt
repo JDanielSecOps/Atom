@@ -48,8 +48,6 @@ fun addNoteScreenRoot(
     observeAsEvent(viewModel.channel_events) {events->
 
         when(events){
-
-
             updateTodoScreenChannel.navigateToSeeTodo ->{
                 navtoTodoListScreen()
             }

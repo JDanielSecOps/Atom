@@ -98,7 +98,6 @@ class addTodoScreenViewModel(val todoRepo: todoRepo): ViewModel() {
 
 
 
-                Log.v("test", todoentry.toString())
 
                 viewModelScope.launch {
                     todoRepo.insertTodo(todoentry)
